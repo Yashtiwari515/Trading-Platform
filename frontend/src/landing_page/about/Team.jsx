@@ -2,60 +2,70 @@ import React from "react";
 
 function Team() {
   return (
-    <div className="container">
-        <hr  className="mb-4"/>
-      <div className="row space ">
-        <h2 className="space text-center">People</h2>
-        <div className="col-6 p-3 text-center">
-          <img
-            src="media\images\nithinKamath.jpg"
-            alt="Founder Image"
-            style={{ width: "50%", borderRadius: "100%" }}
-          />
+    <section className="team-section container-fluid px-3 px-md-5 mt-5 overflow-hidden">
+      <hr className="mb-4" />
+      <div className="row justify-content-center text-center mx-0">
+        <h2 className="mb-5 fw-semibold">People</h2>
 
-          <h4 className="mt-5">Nithin Kamath</h4>
-          <h6>Founder, CEO</h6>
+        {/* Image Section */}
+        <div className="col-12 d-flex justify-content-center mb-4">
+          <div className="team-image-wrapper text-center">
+            <img
+              src="media/images/nithinKamath.jpg"
+              alt="Founder"
+              className="img-fluid rounded-circle"
+            />
+            <h4 className="mt-4 mb-1">Nithin Kamath</h4>
+            <h6 className="text-secondary">Founder, CEO</h6>
+          </div>
         </div>
-        <div className="col-6 p-3">
-          <p className="fs-5" style={{ lineHeight: "1.8" }}>
+
+        {/* Text Section */}
+        <div className="col-12 col-md-8 text-md-start text-center">
+          <p className="fs-6 fs-md-5" style={{ lineHeight: "1.8" }}>
             Nithin bootstrapped and founded Zerodha in 2010 to overcome the
-            hurdles he faced during his decade long stint as a trader. Today,
+            hurdles he faced during his decade-long stint as a trader. Today,
             Zerodha has changed the landscape of the Indian broking industry.
           </p>
-          <p className="fs-5" style={{ lineHeight: "1.8" }}>
+          <p className="fs-6 fs-md-5" style={{ lineHeight: "1.8" }}>
             He is a member of the SEBI Secondary Market Advisory Committee
             (SMAC) and the Market Data Advisory Committee (MDAC).
           </p>
-          <p className="fs-5" style={{ lineHeight: "1.8" }}>
+          <p className="fs-6 fs-md-5" style={{ lineHeight: "1.8" }}>
             Playing basketball is his zen.
           </p>
-          <p className="fs-5" style={{ lineHeight: "1.8" }}>
+          <p className="fs-6 fs-md-5" style={{ lineHeight: "1.8" }}>
             Connect on{" "}
             <a
               href="https://nithinkamath.me/"
-              style={{ textDecoration: "none" }}
+              className="text-decoration-none text-primary"
+              target="_blank"
+              rel="noopener noreferrer"
             >
               Homepage
             </a>{" "}
             /{" "}
             <a
               href="https://tradingqna.com/u/nithin/summary"
-              style={{ textDecoration: "none" }}
+              className="text-decoration-none text-primary"
+              target="_blank"
+              rel="noopener noreferrer"
             >
               TradingQnA
             </a>{" "}
             /{" "}
             <a
               href="https://x.com/Nithin0dha"
-              style={{ textDecoration: "none" }}
+              className="text-decoration-none text-primary"
+              target="_blank"
+              rel="noopener noreferrer"
             >
-              TradingQnA
-            </a>{" "}
-            Twitter
+              Twitter
+            </a>
           </p>
         </div>
       </div>
-    </div>
+    </section>
   );
 }
 

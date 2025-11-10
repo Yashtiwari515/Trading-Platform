@@ -1,45 +1,65 @@
 import React from "react";
-import '../index.css';
-import {Link} from 'react-router-dom';
+import "../index.css";
+import { Link } from "react-router-dom";
 
 function Navbar() {
   return (
-    <nav class="navbar navbar-expand-lg border-bottom mb-3" style={{backgroundColor:"white"}}>
-      <div class="container p-3">
-        <Link class="navbar-brand" to="/">
-          <img src="media\images\logo.svg" alt="Logo" style={{width:"25%"}} />
+    <nav className="navbar navbar-expand-lg border-bottom mb-3 bg-white">
+      <div className="container-fluid px-3 px-md-5">
+        {/* Brand */}
+        <Link className="navbar-brand d-flex align-items-center" to="/">
+          <img
+            src="media/images/logo.svg"
+            alt="Logo"
+            style={{ width: "120px", maxWidth: "40vw" }}
+          />
         </Link>
-       
-        <div class="collapse navbar-collapse" id="navbarSupportedContent">
-          <form class="d-flex" role="search">
-            <ul class="navbar-nav me-auto mx-5 mb-2 mb-lg-0">
-              <li class="nav-item">
-                <Link class="nav-link" aria-current="page" to="/pricing">
-                  Pricing
-                </Link>
-              </li>
-              <li class="nav-item">
-                <Link class="nav-link" to="/product">
-                  Product
-                </Link>
-              </li>
-              <li class="nav-item">
-                <Link class="nav-link " aria-current="page" to="/about">
-                  About
-                </Link>
-              </li>
-              <li class="nav-item">
-                <Link class="nav-link " aria-current="page" to="/signup">
-                  Signup
-                </Link>
-              </li>
-              <li class="nav-item">
-                <Link class="nav-link " aria-current="page" to="/login">
-                  Login
-                </Link>
-              </li>
-            </ul>
-          </form>
+
+        {/* Toggler for Mobile */}
+        <button
+          className="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarSupportedContent"
+          aria-controls="navbarSupportedContent"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span className="navbar-toggler-icon"></span>
+        </button>
+
+        {/* Links */}
+        <div
+          className="collapse navbar-collapse justify-content-end"
+          id="navbarSupportedContent"
+        >
+          <ul className="navbar-nav mb-2 mb-lg-0 text-center">
+            <li className="nav-item">
+              <Link className="nav-link px-3" to="/pricing">
+                Pricing
+              </Link>
+            </li>
+            <li className="nav-item">
+              <Link className="nav-link px-3" to="/product">
+                Product
+              </Link>
+            </li>
+            <li className="nav-item">
+              <Link className="nav-link px-3" to="/about">
+                About
+              </Link>
+            </li>
+            <li className="nav-item">
+              <Link className="nav-link px-3" to="/signup">
+                Signup
+              </Link>
+            </li>
+            <li className="nav-item">
+              <Link className="nav-link px-3" to="/login">
+                Login
+              </Link>
+            </li>
+          </ul>
         </div>
       </div>
     </nav>

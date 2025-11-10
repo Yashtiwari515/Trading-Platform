@@ -1,103 +1,1212 @@
-/* :root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
-
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
-
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+/* ===================================================
+   GLOBAL RESET & SCROLL FIXES
+=================================================== */
+* {
+  box-sizing: border-box;
 }
 
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
-}
-a:hover {
-  color: #535bf2;
-}
-
-body {
+body,
+html {
+  overflow-x: hidden !important;
+  width: 100%;
   margin: 0;
-  display: flex;
-  place-items: center;
-  min-width: 320px;
-  min-height: 100vh;
+  padding: 0;
 }
 
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
+/* Prevent Bootstrap gutters from causing overflow */
+.row {
+  margin-right: 0 !important;
+  margin-left: 0 !important;
 }
 
-button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
-  cursor: pointer;
-  transition: border-color 0.25s;
-}
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
+/* Remove any unwanted padding from container-fluid */
+.container-fluid {
+  padding-left: 0;
+  padding-right: 0;
+  max-width: 100%;
+  overflow-x: hidden;
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
-  }
-  a:hover {
-    color: #747bff;
-  }
-  button {
-    background-color: #f9f9f9;
-  }
-} */
+/* ===================================================
+   NAVBAR STYLES
+=================================================== */
+.navbar {
+  max-width: 100%;
+  overflow-x: hidden;
+  background-color: #fff !important;
+}
 
-.nav-link{
+.nav-link {
   font-size: 1.1rem;
   margin-right: 2.8rem;
   color: #666;
-}
-.footerpara{
-    color: #666;
-    font-size: 1.1rem;
-    line-height: 1.8;
-    padding-right: 1.7rem;
-}
-.icons{
-  padding-right: 5rem;
-  cursor: pointer;
-  margin-top: 2rem;
-  margin-bottom: 2rem;
-  font-size: 1.8rem;
-  display: flex;
-  justify-content: space-between;
-}
-.footerlist{
-  list-style-type: none;  
-  padding: 0;            
-  margin: 0;
-  margin-bottom: 2rem;
+  transition: color 0.3s ease;
 }
 
-.footerlist li{
-  margin-top: 1rem;
+.nav-link:hover {
+  color: #007bff;
 }
-.footerlist li a{
+
+/* Slightly tighten spacing for smaller screens */
+@media (max-width: 576px) {
+  .navbar-brand img {
+    width: 100px;
+  }
+
+  .nav-link {
+    padding: 0.5rem 0;
+    margin-right: 0;
+    display: block;
+  }
+
+  .navbar-collapse {
+    background-color: #fff;
+    padding: 1rem 0;
+  }
+}
+
+/* ===================================================
+   HERO SECTION
+=================================================== */
+.hero-section {
+  max-width: 100%;
+  overflow-x: hidden;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+/* ===================================================
+   FOOTER STYLES
+=================================================== */
+.footerpara {
+  color: #666;
+  font-size: 1rem;
+  line-height: 1.8;
+  padding-right: 1rem;
+}
+
+.icons {
+  cursor: pointer;
+  margin-top: 1.5rem;
+  margin-bottom: 1.5rem;
+  font-size: 1.6rem;
+  display: flex;
+  justify-content: flex-start;
+  gap: 1.2rem;
+  flex-wrap: wrap;
+}
+
+.icons i:hover {
+  color: #007bff;
+}
+
+.footerlist {
+  list-style-type: none;
+  padding: 0;
+  margin: 0 0 2rem 0;
+}
+
+.footerlist li {
+  margin-top: 0.8rem;
+}
+
+.footerlist li a {
   text-decoration: none;
   color: #666;
+  transition: color 0.3s ease;
+}
+
+.footerlist li a:hover {
+  color: #007bff;
+}
+
+/* ===================================================
+   RESPONSIVE FOOTER
+=================================================== */
+@media (max-width: 768px) {
+  .footerpara {
+    text-align: center;
+    padding-right: 0;
+  }
+
+  .icons {
+    justify-content: center;
+  }
+
+  .footerlist {
+    text-align: center;
+  }
+}
+
+/* ===================================================
+   TEAM SECTION
+=================================================== */
+.team-section {
+  max-width: 100%;
+  overflow-x: hidden;
+  text-align: center;
+}
+
+.team-section h2 {
+  font-family: "Times New Roman", serif;
+  font-size: 2rem;
+  color: #1f1e1e;
+}
+
+/* Center the image properly */
+.team-image-wrapper {
+  text-align: center;
+}
+
+.team-image-wrapper img {
+  width: 100%;
+  max-width: 220px;
+  height: auto;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  margin: 0 auto;
+}
+
+/* Responsive typography */
+.team-section h4 {
+  font-weight: 600;
+  color: #1f1e1e;
+}
+
+.team-section h6 {
+  color: #6c757d;
+}
+
+/* Responsive layout */
+@media (max-width: 768px) {
+  .team-section h2 {
+    font-size: 1.6rem;
+  }
+
+  .team-image-wrapper img {
+    max-width: 180px;
+  }
+
+  .team-section p {
+    font-size: 0.95rem;
+    text-align: center;
+  }
+}
+
+/* ===================================================
+   FINAL UNIVERSAL SCROLL FIX — Bootstrap + React
+=================================================== */
+
+/* Base reset */
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  max-width: 100vw;
+  overflow-x: hidden !important;
+  box-sizing: border-box;
+}
+
+/* Fix Bootstrap's negative margins */
+.row {
+  --bs-gutter-x: 0 !important;
+  margin-right: 0 !important;
+  margin-left: 0 !important;
+}
+
+/* Prevent section or fluid containers from exceeding width */
+.container-fluid,
+.container,
+section,
+nav,
+footer,
+header,
+main,
+div {
+  max-width: 100vw;
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+/* Ensure images never exceed viewport width */
+img,
+video,
+iframe {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Sometimes Bootstrap padding adds overflow on mobile */
+[class*="px-"],
+[class*="ps-"],
+[class*="pe-"] {
+  padding-left: clamp(0rem, 3vw, 1.5rem);
+  padding-right: clamp(0rem, 3vw, 1.5rem);
+}
+
+/* Ensure all flex and grid containers wrap properly */
+.d-flex,
+.row {
+  flex-wrap: wrap !important;
+}
+
+/* Small screen adjustments */
+@media (max-width: 576px) {
+  body {
+    padding: 0;
+  }
+  .container-fluid {
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+
+/* ===================================================
+   AWARDS SECTION
+=================================================== */
+.awards-section {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.awards-section h2 {
+  font-size: 1.9rem;
+  font-weight: 600;
+}
+
+.awards-section ul li {
+  font-size: 1rem;
+  color: #333;
+  margin-bottom: 0.5rem;
+}
+
+@media (max-width: 768px) {
+  .awards-section h2 {
+    text-align: center;
+    font-size: 1.4rem;
+  }
+
+  .awards-section p {
+    text-align: center;
+    font-size: 0.95rem;
+  }
+
+  .awards-section ul {
+    text-align: center;
+    padding-left: 0;
+  }
+}
+
+/* ===================================================
+   EDUCATION SECTION
+=================================================== */
+.education-section {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.education-section h2 {
+  font-size: 1.9rem;
+  font-weight: 600;
+}
+
+.education-section p {
+  color: #333;
+}
+
+.education-section a {
+  color: #007bff;
+  transition: color 0.3s ease;
+}
+
+.education-section a:hover {
+  color: #0056b3;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .education-section {
+    text-align: center;
+  }
+
+  .education-section h2 {
+    font-size: 1.5rem;
+  }
+
+  .education-section img {
+    width: 70%;
+    max-width: 300px;
+  }
+
+  .education-section p {
+    text-align: center;
+    font-size: 0.95rem;
+  }
+}
+
+/* ===================================================
+   HOME HERO SECTION FIX
+=================================================== */
+.home-hero {
+  text-align: center;
+  max-width: 100%;
+  overflow-x: hidden;
+  margin-bottom: 5rem;
+}
+
+/* Fix image proportions */
+.hero-img {
+  display: block;
+  margin: 0 auto;
+  width: 100%;
+  max-width: 750px; /* Perfect desktop width */
+  height: auto; /* Keep original aspect ratio */
+  object-fit: contain;
+}
+
+/* Responsive typography */
+.home-hero h1 {
+  font-family: "Times New Roman", serif;
+  font-size: 2.4rem;
+  color: #1f1e1e;
+}
+
+.home-hero p {
+  font-size: 1.1rem;
+  color: #555;
+  line-height: 1.7;
+}
+
+/* Responsive scaling */
+@media (max-width: 768px) {
+  .hero-img {
+    max-width: 90%;
+  }
+
+  .home-hero h1 {
+    font-size: 1.8rem;
+  }
+
+  .home-hero p {
+    font-size: 1rem;
+  }
+}
+
+/* ===================================================
+   PRICING SECTION
+=================================================== */
+.pricing-section {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.pricing-section h2 {
+  font-size: 1.9rem;
+  font-weight: 600;
+}
+
+.pricing-section p {
+  color: #333;
+}
+
+.pricing-para {
+  font-size: 0.95rem;
+  color: #555;
+  line-height: 1.5;
+}
+
+.pricing-img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .pricing-section h2 {
+    font-size: 1.6rem;
+    text-align: center;
+  }
+
+  .pricing-section p {
+    text-align: center;
+    font-size: 0.95rem;
+  }
+
+  .pricing-section a {
+    display: inline-block;
+    text-align: center;
+    margin-top: 1rem;
+  }
+
+  .pricing-section .d-flex {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .pricing-img {
+    margin-bottom: 0.8rem;
+  }
+}
+
+/* ===================================================
+   STATS SECTION
+=================================================== */
+.stats-section {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.stats-section h2 {
+  font-size: 1.9rem;
+  font-weight: 600;
+}
+
+.stats-section h5 {
+  font-size: 1.1rem;
+  color: #222;
+}
+
+.stats-section p {
+  color: #555;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .stats-section h2 {
+    font-size: 1.6rem;
+    text-align: center;
+  }
+
+  .stats-section h5 {
+    text-align: center;
+  }
+
+  .stats-section p {
+    text-align: center;
+    font-size: 0.95rem;
+  }
+
+  .stats-section img {
+    max-width: 80%;
+    margin-top: 2rem;
+  }
+}
+/* ===================================================
+   BASE TYPOGRAPHY
+=================================================== */
+.font-sans {
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.font-serif {
+  font-family: "Times New Roman", Times, serif;
+}
+
+.font-mono {
+  font-family: "Courier New", Courier, monospace;
+}
+
+.family {
+  font-family: "Inter", sans-serif;
+}
+
+/* ===================================================
+   TEXT & COLORS
+=================================================== */
+.para {
+  color: #666;
+  font-size: 1.1rem;
+  line-height: 1.8;
+  padding-right: 1.2rem;
+}
+
+.textsize {
+  font-size: 1.25rem;
+  color: #1f1e1e;
+}
+
+/* ===================================================
+   BUTTONS
+=================================================== */
+.signupbtn {
+  background-color: rgb(56, 134, 218);
+  border-radius: 1rem;
+  transition: all 0.3s ease;
+}
+
+.signupbtn:hover {
+  background-color: rgb(36, 112, 197);
+  transform: translateY(-2px);
+}
+
+/* ===================================================
+   PRICING SECTION
+=================================================== */
+.pricingimg {
+  margin-top: 1rem;
+  transform: scale(2.2);
+  transition: transform 0.3s ease;
+}
+
+.pricingimg:hover {
+  transform: scale(2.3);
+}
+
+.pricingpara {
+  margin-right: 1rem;
+  margin-top: 2rem;
+  font-size: 0.9rem;
+  color: #666;
+  line-height: 1.4;
+  position: relative;
+  left: -10px;
+}
+
+/* ===================================================
+   SPACING UTILITIES
+=================================================== */
+.space {
+  margin-bottom: 8rem;
+}
+
+.aboutcss {
+  margin-top: 8rem;
+  margin-bottom: 8rem;
+}
+
+/* ===================================================
+   RESPONSIVE FIXES
+=================================================== */
+@media (max-width: 768px) {
+  .para {
+    padding-right: 0;
+    font-size: 1rem;
+    text-align: center;
+  }
+
+  .pricingimg {
+    transform: scale(1.5);
+  }
+
+  .pricingpara {
+    left: 0;
+    font-size: 0.85rem;
+    text-align: center;
+  }
+
+  .space,
+  .aboutcss {
+    margin-bottom: 4rem;
+    margin-top: 4rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .para {
+    font-size: 0.95rem;
+  }
+
+  .textsize {
+    font-size: 1.1rem;
+  }
+
+  .pricingimg {
+    transform: scale(1.2);
+  }
+}
+
+/* ===================================================
+   BROKERAGE SECTION
+=================================================== */
+.brokerage-section {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.brokerage-section h2 {
+  color: #1f1e1e;
+}
+
+.brokerage-section ul {
+  padding-left: 1.2rem;
+}
+
+.brokerage-section li {
+  margin-bottom: 0.6rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .brokerage-section {
+    text-align: center;
+    padding: 0 1rem;
+  }
+
+  .brokerage-section h2 {
+    margin-top: 1rem;
+  }
+
+  .brokerage-section ul {
+    text-align: left;
+    padding-left: 1rem;
+    font-size: 0.95rem;
+  }
+
+  .brokerage-section .para {
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .brokerage-section ul {
+    padding-left: 0.8rem;
+  }
+
+  .brokerage-section li {
+    margin-bottom: 0.4rem;
+  }
+}
+/* ===================================================
+   CHARGES (HERO) SECTION
+=================================================== */
+.charges-hero {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.charges-hero h1 {
+  font-size: 2.2rem;
+}
+
+.charges-hero h3 {
+  font-size: 1.4rem;
+  color: #1f1e1e;
+}
+
+.charges-hero p {
+  color: #666;
+  line-height: 1.8;
+}
+
+.charges-hero img {
+  transition: transform 0.3s ease;
+}
+
+.charges-hero img:hover {
+  transform: scale(1.05);
+}
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+  .charges-hero h1 {
+    font-size: 1.8rem;
+  }
+
+  .charges-hero h3 {
+    font-size: 1.2rem;
+  }
+
+  .charges-hero p {
+    font-size: 0.95rem;
+    padding: 0 1rem;
+  }
+
+  .charges-hero img {
+    max-width: 150px;
+  }
+
+  .aboutcss {
+    margin-top: 3rem;
+    margin-bottom: 3rem;
+  }
+}
+/* ===================================================
+   PRODUCTS HERO SECTION
+=================================================== */
+.products-hero {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.products-hero h2 {
+  font-size: 2rem;
+  color: #1f1e1e;
+}
+
+.products-hero h4 {
+  font-size: 1.2rem;
+  color: #555;
+}
+
+.products-hero hr {
+  border-top: 2px solid #e0e0e0;
+  opacity: 0.7;
+  width: 90%;
+  margin-top: 3rem;
+}
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+  .products-hero h2 {
+    font-size: 1.6rem;
+  }
+
+  .products-hero h4 {
+    font-size: 1rem;
+    padding: 0 1rem;
+  }
+
+  .products-hero hr {
+    margin-top: 2rem;
+  }
+}
+/* ===================================================
+   LEFT SECTION (PRODUCT DISPLAY)
+=================================================== */
+.leftsec-section {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.leftsec-section h2 {
+  font-size: 1.9rem;
+  color: #1f1e1e;
+}
+
+.leftsec-section p {
+  color: #555;
+  line-height: 1.8;
+}
+
+.leftsec-section a {
+  color: #007bff;
+  transition: color 0.3s ease;
+}
+
+.leftsec-section a:hover {
+  color: #0056b3;
+}
+
+/* App store badges */
+.store-badge {
+  width: 140px;
+  height: auto;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.store-badge:hover {
+  transform: scale(1.05);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .leftsec-section h2 {
+    font-size: 1.6rem;
+  }
+
+  .leftsec-section p {
+    text-align: center;
+    font-size: 0.95rem;
+  }
+
+  .leftsec-section img {
+    max-width: 300px;
+  }
+
+  .leftsec-section .store-badge {
+    width: 120px;
+  }
+
+  .leftsec-section a {
+    text-align: center;
+    display: inline-block;
+  }
+}
+/* ===================================================
+   RIGHT SECTION (PRODUCT DISPLAY MIRROR)
+=================================================== */
+.rightsec-section {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.rightsec-section h2 {
+  font-size: 1.9rem;
+  color: #1f1e1e;
+}
+
+.rightsec-section p {
+  color: #555;
+  line-height: 1.8;
+}
+
+/* Image styling */
+.rightsec-section img {
+  transition: transform 0.3s ease;
+  display: block;
+  margin: 0 auto; /* Centers image horizontally */
+}
+
+.rightsec-section img:hover {
+  transform: scale(1.05);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .rightsec-section h2 {
+    font-size: 1.6rem;
+    text-align: center;
+  }
+
+  .rightsec-section p {
+    font-size: 0.95rem;
+    text-align: center;
+  }
+
+  .rightsec-section img {
+    max-width: 300px;
+    margin-top: 2rem;
+  }
+}
+/* ===================================================
+   UNIVERSE SECTION
+=================================================== */
+.universe-section {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.universe-section h2 {
+  font-size: 1.9rem;
+  color: #1f1e1e;
+}
+
+.universe-section h3 {
+  font-size: 1.2rem;
+  color: #333;
+}
+
+.universe-section p {
+  color: #555;
+  line-height: 1.6;
+}
+
+/* Logo styling */
+.universe-logo {
+  transition: transform 0.3s ease;
+  margin: 0 auto;
+  display: block;
+}
+
+.universe-logo:hover {
+  transform: scale(1.05);
+}
+
+/* Button */
+.universe-section .btn {
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+
+.universe-section .btn:hover {
+  transform: translateY(-2px);
+}
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+  .universe-section h2 {
+    font-size: 1.6rem;
+  }
+
+  .universe-section h3 {
+    font-size: 1rem;
+    padding: 0 1rem;
+  }
+
+  .universe-section p {
+    font-size: 0.95rem;
+    padding: 0 1rem;
+  }
+
+  .universe-logo {
+    max-width: 140px !important;
+  }
+
+  .universe-section .btn {
+    width: 70%;
+  }
+}
+/* ===================================================
+   LOGIN PAGE FINAL CENTER FIX
+=================================================== */
+
+/* Full-screen wrapper, breaks out of all containers */
+.login-page-wrapper {
+  width: 100%;
+  min-height: 90vh; /* fills the screen below navbar */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(180deg, #f8f9fa 0%, #eef3f8 100%);
+  overflow-x: hidden;
+  padding: 2rem 0;
+}
+
+/* Centered form box */
+.login-box {
+  width: 90%;
+  max-width: 420px;
+  background: #fff;
+  padding: 2.5rem 2rem;
+  border-radius: 12px;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.08);
+}
+
+/* Input fields */
+.login-box input {
+  border-radius: 8px;
+  padding: 0.7rem 1rem;
+  border: 1px solid #ced4da;
+  font-size: 1rem;
+}
+
+.login-box input:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 4px rgba(0, 123, 255, 0.3);
+}
+
+/* Button styling */
+.login-box button {
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+
+.login-box button:hover {
+  transform: translateY(-2px);
+}
+
+/* Responsive tweak */
+@media (max-width: 576px) {
+  .login-box {
+    width: 95%;
+    padding: 2rem 1.2rem;
+  }
+}
+/* ===================================================
+   ACCOUNT HERO SECTION
+=================================================== */
+.account-hero-section {
+  max-width: 100%;
+  overflow-x: hidden;
+  margin-bottom: 5rem;
+}
+
+.account-hero-section h2 {
+  color: #1f1e1e;
+  font-size: 2rem;
+  line-height: 1.4;
+}
+
+.account-hero-section p {
+  color: #555;
+  line-height: 1.8;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .account-hero-section h2 {
+    font-size: 1.5rem;
+    padding: 0 1rem;
+  }
+
+  .account-hero-section p {
+    font-size: 1rem;
+    padding: 0 1rem;
+  }
+}
+
+/* ===================================================
+   SIGNUP PAGE STYLING
+=================================================== */
+.signup-wrapper {
+  background: linear-gradient(180deg, #f8f9fa 0%, #eef3f8 100%);
+  width: 100%;
+  min-height: 90vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem 0;
+  overflow-x: hidden;
+}
+
+.signup-box {
+  width: 90%;
+  max-width: 420px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.08);
+  padding: 2.5rem;
+}
+
+.signup-box h2 {
+  color: #1f1e1e;
+}
+
+.signup-box input {
+  border: 1px solid #ced4da;
+  border-radius: 8px;
+  padding: 0.7rem 1rem;
+  font-size: 1rem;
+}
+
+.signup-box input:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 4px rgba(0, 123, 255, 0.3);
+}
+
+.signup-box button {
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+
+.signup-box button:hover {
+  transform: translateY(-2px);
+}
+
+/* Responsive tweaks */
+@media (max-width: 576px) {
+  .signup-box {
+    width: 95%;
+    padding: 2rem 1.2rem;
+  }
+
+  .signup-box h2 {
+    font-size: 1.6rem;
+  }
+
+  .signup-box input {
+    font-size: 0.95rem;
+  }
+
+  .signup-box button {
+    font-size: 1rem;
+  }
+}
+/* ===================================================
+   404 NOT FOUND PAGE
+=================================================== */
+.notfound-wrapper {
+  width: 100%;
+  min-height: 80vh;
+  background: linear-gradient(180deg, #f8f9fa 0%, #eef3f8 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  overflow-x: hidden;
+  padding: 2rem;
+}
+
+.notfound-wrapper h1 {
+  font-size: 4rem;
+  color: #007bff;
+}
+
+.notfound-wrapper h3 {
+  font-size: 1.5rem;
+  color: #1f1e1e;
+}
+
+.notfound-wrapper p {
+  color: #555;
+  line-height: 1.6;
+  max-width: 600px;
+}
+
+.notfound-wrapper a {
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+
+.notfound-wrapper a:hover {
+  transform: translateY(-2px);
+}
+
+/* Responsive tweaks */
+@media (max-width: 576px) {
+  .notfound-wrapper h1 {
+    font-size: 3rem;
+  }
+
+  .notfound-wrapper h3 {
+    font-size: 1.2rem;
+  }
+
+  .notfound-wrapper p {
+    font-size: 0.95rem;
+  }
+
+  .notfound-wrapper a {
+    font-size: 1rem;
+  }
+}
+/* ===================================================
+   OPEN ACCOUNT SECTION
+=================================================== */
+.openaccount-section {
+  max-width: 100%;
+  overflow-x: hidden;
+  text-align: center;
+  background: linear-gradient(180deg, #f8f9fa 0%, #eef3f8 100%);
+  border-radius: 8px;
+  padding: 4rem 1rem;
+}
+
+.openaccount-section h2 {
+  font-size: 2rem;
+  color: #1f1e1e;
+}
+
+.openaccount-section p {
+  color: #555;
+  line-height: 1.8;
+  font-size: 1.1rem;
+}
+
+.openaccount-section button {
+  border-radius: 10px;
+  transition: all 0.3s ease;
+  min-width: 200px;
+}
+
+.openaccount-section button:hover {
+  transform: translateY(-2px);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .openaccount-section {
+    padding: 3rem 1rem;
+  }
+
+  .openaccount-section h2 {
+    font-size: 1.6rem;
+  }
+
+  .openaccount-section p {
+    font-size: 1rem;
+    padding: 0 1rem;
+  }
+
+  .openaccount-section button {
+    width: 80%;
+    font-size: 1rem;
+  }
 }

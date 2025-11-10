@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import axios from "axios";
 import { ToastContainer, toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
 const Login = () => {
   const navigate = useNavigate();
@@ -9,7 +10,9 @@ const Login = () => {
     email: "",
     password: "",
   });
+
   const { email, password } = inputValue;
+
   const handleOnChange = (e) => {
     const { name, value } = e.target;
     setInputValue({
@@ -22,6 +25,7 @@ const Login = () => {
     toast.error(err, {
       position: "bottom-left",
     });
+
   const handleSuccess = (msg) =>
     toast.success(msg, {
       position: "bottom-left",
@@ -37,59 +41,75 @@ const Login = () => {
         },
         { withCredentials: true }
       );
-      console.log(data);
       const { success, message } = data;
       if (success) {
         handleSuccess(message);
         setTimeout(() => {
-          // navigate("http://localhost:5174");
-          window.location.href = import.meta.env.VITE_DASHBOARD_URL; 
+          window.location.href = import.meta.env.VITE_DASHBOARD_URL;
         }, 1000);
       } else {
         handleError(message);
       }
     } catch (error) {
       console.log(error);
+      handleError("Something went wrong. Please try again.");
     }
-    setInputValue({
-      ...inputValue,
-      email: "",
-      password: "",
-    });
+    setInputValue({ email: "", password: "" });
   };
 
   return (
-    <div className="container aboutcss">
-      <div className="form_container">
-        <h2>Login Account</h2>
+    <div className="login-page-wrapper">
+      <div className="login-box">
+        <h2 className="fw-bold mb-4 font-serif text-center">Login Account</h2>
+
         <form onSubmit={handleSubmit}>
-          <div>
-            <label htmlFor="email">Email</label>
+          {/* Email */}
+          <div className="mb-3">
+            <label htmlFor="email" className="form-label fw-semibold">
+              Email
+            </label>
             <input
               type="email"
               name="email"
               value={email}
               placeholder="Enter your email"
               onChange={handleOnChange}
+              className="form-control"
+              required
             />
           </div>
-          <div>
-            <label htmlFor="password">Password</label>
+
+          {/* Password */}
+          <div className="mb-3">
+            <label htmlFor="password" className="form-label fw-semibold">
+              Password
+            </label>
             <input
               type="password"
               name="password"
               value={password}
               placeholder="Enter your password"
               onChange={handleOnChange}
+              className="form-control"
+              required
             />
           </div>
-          <button className="p-2 btn btn-primary fs-5 signupbtn mt-4 ">
+
+          <button
+            type="submit"
+            className="btn btn-primary w-100 py-2 mt-3 signupbtn fs-5"
+          >
             Login
           </button>
-          <span>
-            Already have an account? <Link to={"/signup"}>Signup</Link>
-          </span>
+
+          <p className="mt-3 mb-0 text-center">
+            Don’t have an account?{" "}
+            <Link to="/signup" className="text-decoration-none text-primary">
+              Signup
+            </Link>
+          </p>
         </form>
+
         <ToastContainer />
       </div>
     </div>
